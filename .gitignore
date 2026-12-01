@@ -1,0 +1,55 @@
+# Secrets and environment files
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Node and frontend builds
+node_modules/
+Frontend/dist/
+Frontend/.vite/
+dist/
+build/
+
+# Scraper debug output (screenshots and HTML dumps from ULearn runs)
+Docker/ulearn_debug/
+ulearn_debug/
+
+# Local data, uploads and model files
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# Logs
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Stray scratch files at the repo root (not part of the app)
+/test.py
+/package-lock.json

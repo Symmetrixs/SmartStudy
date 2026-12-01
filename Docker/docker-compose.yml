@@ -1,0 +1,50 @@
+version: "3.8"
+
+services:
+
+  backend:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile.backend
+    container_name: smartstudy-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - ULEARN_DEBUG_DIR=/app/debug
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - TZ=Asia/Kuala_Lumpur
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./ulearn_debug:/app/debug
+    ports:
+      - "5000:5000"
+    networks:
+      - smartstudy-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile.frontend
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    container_name: smartstudy-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - smartstudy-net
+
+networks:
+  smartstudy-net:
+    driver: bridge

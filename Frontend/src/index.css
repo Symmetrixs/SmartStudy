@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; }
+
+/* ── Global press feedback ──────────────────────────────────────────
+   Every clickable/pressable element gets a consistent, subtle press-down
+   effect so the UI feels like it's actually listening. Individual
+   components can override --press-scale if a specific element needs a
+   different feel (or set to 1 to opt out, e.g. drag handles). */
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+a.button:active {
+  transform: scale(0.97);
+}
+button, [role="button"] {
+  transition: transform 120ms ease-out;
+}
+
+/* ── Focus visibility ────────────────────────────────────────────────
+   Keyboard users always get a visible focus ring; mouse/touch clicks
+   don't show one, since the pointer position already indicates focus. */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #1a5fb4);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────
+   Respect the OS-level accessibility setting. Keep opacity/color
+   transitions (they aid comprehension, e.g. showing a state change) but
+   strip movement, scaling, and long/looping animations that can trigger
+   motion sickness or discomfort. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
